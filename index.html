@@ -2,11 +2,9 @@
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
-  <title>TusTime &amp; Dustime Online Çekiliş</title>
-  <link rel="icon" type="image/png" href="./tus.png">
-    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Online Çekiliş Sistemi</title>
+    <title>TusTime &amp; Dustime Online Çekiliş</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%230f172a' stroke='%23f26522' stroke-width='5'/%3E%3Cpath d='M32 16v17l11 7' fill='none' stroke='%23ffffff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
     <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
     <style>
@@ -1122,7 +1120,7 @@
             });
         }
 
-        // KODA GÖMÜLÜ STETESKOP VE AERATÖR GÖRSELLERİ (SVG)
+        // KODA GÖMÜLÜ STETESKOP, AERATÖR VE KİTAP GÖRSELLERİ (SVG)
         const EMBEDDED_ASSETS = {
             steteskop: `data:image/svg+xml;utf8,` + encodeURIComponent(`
                 <svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
@@ -1162,6 +1160,23 @@
                     <circle cx="158" cy="88" r="13" fill="#1e293b"/>
                     <circle cx="158" cy="88" r="5" fill="#f26522"/>
                 </svg>
+            `),
+            kitap: `data:image/svg+xml;utf8,` + encodeURIComponent(`
+                <svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+                    <defs>
+                        <linearGradient id="bookGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#f26522"/>
+                            <stop offset="100%" stop-color="#c2410c"/>
+                        </linearGradient>
+                    </defs>
+                    <circle cx="120" cy="120" r="102" fill="#fff7ed"/>
+                    <rect x="66" y="54" width="108" height="132" rx="10" fill="url(#bookGrad)" stroke="#0f172a" stroke-width="3"/>
+                    <rect x="78" y="54" width="12" height="132" fill="#0f172a" opacity="0.25"/>
+                    <rect x="102" y="76" width="56" height="14" rx="4" fill="#ffffff" opacity="0.92"/>
+                    <rect x="102" y="102" width="44" height="8" rx="4" fill="#fed7aa"/>
+                    <rect x="102" y="118" width="50" height="8" rx="4" fill="#fed7aa"/>
+                    <rect x="102" y="152" width="56" height="18" rx="6" fill="#0f172a" opacity="0.35"/>
+                </svg>
             `)
         };
 
@@ -1196,13 +1211,14 @@
         function getPrizeImage(prizeName) {
             if (prizeName === 'Steteskop') return EMBEDDED_ASSETS.steteskop;
             if (prizeName === 'Aeratör') return EMBEDDED_ASSETS.aerator;
+            if (prizeName === 'Kitap') return EMBEDDED_ASSETS.kitap;
             const pctMatch = prizeName.match(/%\d+/);
             return generateScholarshipBadgeSVG(pctMatch ? pctMatch[0] : '%');
         }
 
         function getPrizeOptions() {
             const special = currentBrand === 'tustime' ? 'Steteskop' : 'Aeratör';
-            const list = [special];
+            const list = [special, 'Kitap'];
             for (let pct = 100; pct >= 5; pct -= 5) {
                 list.push(`%${pct} Eğitim Bursu`);
             }
